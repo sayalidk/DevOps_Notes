@@ -1,4 +1,4 @@
-# DevOps_Notes
+.# DevOps_Notes
 Explain CICD process or deployment process in your organization?
 
 Answer:
