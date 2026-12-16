@@ -1,0 +1,59 @@
+Monitoring, Event Management & ITSM (ServiceNow)
+​Q1: How do you triage and correlate incoming alerts in ServiceNow or a monitoring dashboard during a busy shift?
+​Sample Answer:
+
+​"I start by acknowledging and checking severity, impact, and SLA priority so critical production alerts come first. Next, I check if there is an active change window, known incident, or related alert on the same host or service to avoid duplicate tickets or false escalations. Then I gather baseline diagnostics—like CPU, memory, disk, service status, and recent logs—attach them to the ticket with clear chronology, and either resolve it via an approved runbook or escalate to L2 with evidence if it falls outside standard scope."
+
+
+​Q2: When should you escalate an incident to L2 instead of continuing to troubleshoot yourself?
+​Sample Answer:
+
+​"I escalate once I've completed the approved pre-checks and SOP steps, the issue remains unresolved or impacts critical/production workloads, or it requires elevated permissions, deeper root-cause analysis, or non-standard changes. When I hand it off to L2, I include exact timestamps, alert details, commands/checks already run, and current system state so they don't have to repeat basic triage."
+
+
+​2. Windows & Linux Operations
+​Q3: A server alert fires for high disk usage or high CPU/memory. How do you investigate?
+​Sample Answer:
+
+​"For high disk usage, I check filesystem capacity (df -h on Linux or drive space/storage tools on Windows) to see which mount or volume is filling up, then identify large files, growing logs, or temp directories. I only clear approved temp/log locations per SOP—or escalate if critical application/system data is growing unexpectedly. For CPU or memory spikes, I check top processes/services (top/ps on Linux or Task Manager/Performance Monitor on Windows), check if a scheduled job or patch activity is running, collect diagnostic logs, and restart only approved services if documented."
+
+
+​Q4: How do you check whether a service is healthy and safely restart it?
+​Sample Answer:
+
+​"First I verify the service state and recent error logs (Event Viewer/services on Windows, or systemctl status and journal/app logs on Linux) and confirm whether a restart is authorized for that service and environment. If approved, I restart the service, verify it comes back up cleanly, check dependent processes or ports, and monitor it for a few minutes before updating the ticket."
+
+
+​3. Cloud Operations (Azure, AWS, GCP) & Networking
+​Q5: How do you perform basic health checks and validate connectivity on a cloud VM?
+​Sample Answer:
+
+​"I check the instance/VM state in the cloud console (running vs. stopped/degraded), review cloud platform health or metric alerts, and verify basic tags/configuration alignment where required. For connectivity, I test basic reachability and name resolution—checking IP/subnet/routing or security group/firewall context and DNS resolution—while keeping changes strictly within approved runbooks and escalating network/security policy changes to the right team."
+
+
+​Q6: What steps do you take if a cloud VM is unresponsive or needs an approved restart?
+​Sample Answer:
+
+​"I first check platform metrics and console/system logs to see if it's a guest OS hang or an underlying host/resource issue. Before doing a start, stop, or restart, I confirm it's permitted under the runbook or change/incident context, notify relevant stakeholders if needed, perform the action, and then validate that the VM state returns to healthy and core services/connectivity recover."
+
+
+​4. Patching, Backups & 24×7 Shift Discipline
+​Q7: What is your checklist before and after a patching window?
+​Sample Answer:
+
+​"Before patching, I verify the approved maintenance window, check baseline system availability and health metrics, and note any running services or prerequisites. During/after patching, I support the approved procedure or validate that systems come back online cleanly, re-check key services and health metrics, document results in the ticket, and immediately escalate any failed patches or post-patch errors to L2."
+
+
+​Q8: A scheduled backup fails overnight. What do you do?
+​Sample Answer:
+
+​"I review the backup job status and error message in the backup/monitoring tool and follow the documented runbook for that backup job. If it's a transient issue or standard failure with an approved retry step, I run the authorized retry and verify completion. If it fails repeatedly, points to storage/agent corruption, or involves a restoration request, I document the failure details and escalate to L2."
+
+
+​Q9: How do you handle shift handovers in a 24×7 operations environment?
+​Sample Answer:
+
+​"I keep ticket notes updated in real time rather than waiting until the end of the shift. At handover, I highlight open or high-priority incidents, ongoing troubleshooting steps, pending escalations, upcoming maintenance/patch windows, and any recurring alerts so the incoming shift has full context without guesswork."
+
+
+​
