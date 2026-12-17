@@ -1,50 +1,38 @@
 .# DevOps_Notes
 Explain CICD process or deployment process in your organization?
 
-Answer:
+Remember these seven keywords: Commit → Trigger → Build → Test → Deploy → Validate → Rollback.
+1. Code Commit – Developer pushes code.
+2. Trigger – Jenkins starts automatically.
+3. Build – Jenkins builds the code.
+4. Testing – Tests and quality checks run.
+5. Deployment – Application gets deployed.
+6. Validation – Check application and infrastructure health.
+7. Rollback – Restore the previous stable version if something goes wrong.
 
-"In my previous organization, we used Jenkins for CI/CD automation, integrated with Git for source code management.
 
-The deployment process involved the development, QA, and Cloud Operations teams.
+Step 1: Code Commit
+- Developers write the code and push it to GitHub.
+- They raise a pull request for code review and approval.
 
-Our process generally followed these steps:
+Step 2: Pipeline Trigger
+- Once the code is merged into the required branch, Jenkins automatically triggers the pipeline through a webhook.
 
-Step 1: Code commit
-
-Developers make code changes and push them to the Git repository.
-
-They raise a pull request for code review and approval.
-
-Step 2: Jenkins pipeline trigger
-
-- Once the code is merged into the required branch, Jenkins triggers the pipeline automatically through a webhook or configured trigger.
-
-Step 3: Build process
-
-Jenkins pulls the latest code from Git.
-
-It executes the configured build steps.
-
-If any build failure occurs, we check Jenkins console logs and coordinate with developers.
+Step 3: Build
+- Jenkins pulls the latest code from GitHub and starts the build process.
+- If the build fails, we check Jenkins console logs and coordinate with developers.
 
 Step 4: Testing
-
-The pipeline executes configured unit tests and other quality checks.
-
-If everything passes, it proceeds to the next stage.
+- Jenkins executes unit tests and quality checks.
+- If all tests pass, it moves to deployment.
 
 Step 5: Deployment
+- After the required approval, the application is deployed to the target environment, such as Dev, QA, or Production.
+- As Cloud Operations, we support and monitor the deployment.
 
-After the required approvals, the deployment is performed to the target environment, such as development, QA, or production.
-
-As part of Cloud Operations, I supported deployment activities and monitored the application and infrastructure during deployment.
-
-Step 6: Post-deployment validation
-
-We verify application availability, server health, application logs, and monitoring dashboards.
-
-We use tools like Grafana, Datadog, and CloudWatch to monitor the environment.
+Step 6: Post-Deployment Validation
+- We check application availability, server health, and application logs.
+- We monitor the environment using Grafana, Datadog, and CloudWatch.
 
 Step 7: Rollback
-
-- If deployment fails or causes application issues, we coordinate with the respective teams to roll back to the previous stable version.
+- If deployment fails or causes issues, we coordinate with the respective teams and roll back to the previous stable version.
