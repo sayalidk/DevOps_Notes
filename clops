@@ -1,0 +1,82 @@
+1. Tell me about your previous role and responsibilities.
+Answer:
+I worked as a SaaS Cloud Ops Specialist responsible for maintaining the availability and reliability of
+SaaS applications running in a 24/7 environment.
+My responsibilities included monitoring application and infrastructure health, responding to alerts,
+handling production incidents, performing root cause analysis, managing AWS resources, Linux
+administration, OS patching, SSL certificate renewals, DNS management, user access management,
+and supporting application releases.
+I worked closely with development, QA, and operations teams to troubleshoot issues and ensure
+smooth production operations.
+
+2. What was your daily activity in your previous role?
+Answer:
+My daily activities included:
+ Checking monitoring dashboards and alerts
+ Reviewing application and infrastructure health
+ Investigating incidents
+ Checking server CPU, memory, disk, and network utilization
+ Reviewing application logs
+ Performing troubleshooting
+ Managing AWS resources
+ Handling user access requests
+ Performing scheduled changes
+ Supporting deployments and releases
+ Updating documentation and incident reports
+
+3. How do you handle a production incident?
+Answer:
+When a production incident occurs, I first check the severity and business impact. I analyze
+monitoring alerts, application logs, and infrastructure metrics to identify the issue.
+I check whether the issue is related to application, server, network, database, or configuration
+changes.
+If required, I involve the respective teams, provide regular updates, restore the service, and then
+perform RCA to identify the root cause and preventive actions.
+
+Example:
+In one production incident, the application stopped responding because the server&#39;s root filesystem
+reached 100% utilization. I first checked which filesystem is full with df -h and then used du -sh to
+identify which directories were consuming the disk. I found that the application logs
+under /var/log/myapp/ were consuming most of the space.
+I checked the log files using ls -lhtr and identified old logs that could be archived. I compressed and
+moved old logs to a backup location using gzip and find. For the active log, instead of blindly deleting
+it, I verified whether the application had the file open using lsof. After freeing sufficient space, I
+restarted the application using systemctl restart myapp and verified its status and health endpoint.
+For the permanent fix, I configured logrotate under /etc/logrotate.d/myapp with daily rotation, 7-
+day retention, compression, and a maximum log size. I tested the configuration using logrotate -
+d and then performed a controlled test rotation. We also implemented cleanup policies for older
+archived logs and configured monitoring alerts at 80%, 90%, and 95% disk utilization.
+The RCA was uncontrolled log growth due to insufficient log rotation and retention. The
+preventive action was automated log rotation, cleanup, and disk monitoring
+
+4. Explain your incident management process.
+Answer:
+My incident management process:
+1. Incident detection through monitoring alerts
+2. Validate the issue
+3. Identify impact and priority
+4. Start troubleshooting
+5. Engage required teams
+6. Apply workaround or fix
+7. Restore service
+8. Perform RCA
+9. Document findings
+10. Implement preventive measures
+
+5. Explain Root Cause Analysis (RCA).
+Answer:
+RCA is the process of identifying the actual reason behind an incident instead of only fixing the
+symptom.
+
+For RCA, I analyse:
+ Application logs
+ Server logs
+ Monitoring alerts
+ Recent deployments
+ Configuration changes
+ Infrastructure metrics
+Example:
+If an application becomes unavailable, I check whether it is due to high CPU usage, service failure,
+network issue, certificate expiration, or recent changes. After identifying the cause, I document
+corrective and preventive actions.
+
